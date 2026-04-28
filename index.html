@@ -30,6 +30,16 @@
         .spin { animation: spin 1s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
 
+        /* PDF 인쇄 스타일 */
+        @media print {
+            nav, aside, #input-card, .tone-selector, #download-btns, #reset-btn, footer { display: none !important; }
+            body { background: white !important; }
+            #result-section { display: block !important; box-shadow: none !important; border: none !important; }
+            .premium-card { box-shadow: none !important; border: none !important; }
+            main { display: block !important; padding: 0 !important; }
+            .lg\:col-span-7 { width: 100% !important; }
+        }
+
         /* 교안 양식 테이블 스타일 */
         .lesson-table { width: 100%; border-collapse: collapse; font-size: 13px; }
         .lesson-table td, .lesson-table th { border: 1px solid #2D3436; padding: 8px 12px; vertical-align: top; line-height: 1.7; }
@@ -110,6 +120,13 @@
                             <option>만 5세</option>
                         </select>
                     </div>
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest self-center">빠른 입력</span>
+                        <button onclick="document.getElementById('input-textarea').value='봄이 왔어요 - 꽃과 나비 관찰'; state.inputText='봄이 왔어요 - 꽃과 나비 관찰'" class="text-[11px] font-bold px-3 py-1.5 rounded-full border border-slate-200 text-slate-500 hover:border-green-300 hover:text-green-700 hover:bg-green-50 transition-all">🌸 봄 꽃 관찰</button>
+                        <button onclick="document.getElementById('input-textarea').value='신나는 여름 물놀이'; state.inputText='신나는 여름 물놀이'" class="text-[11px] font-bold px-3 py-1.5 rounded-full border border-slate-200 text-slate-500 hover:border-green-300 hover:text-green-700 hover:bg-green-50 transition-all">💧 여름 물놀이</button>
+                        <button onclick="document.getElementById('input-textarea').value='가을 낙엽 탐색과 미술 놀이'; state.inputText='가을 낙엽 탐색과 미술 놀이'" class="text-[11px] font-bold px-3 py-1.5 rounded-full border border-slate-200 text-slate-500 hover:border-green-300 hover:text-green-700 hover:bg-green-50 transition-all">🍂 가을 낙엽</button>
+                        <button onclick="document.getElementById('input-textarea').value='겨울 눈 탐색과 눈사람 만들기'; state.inputText='겨울 눈 탐색과 눈사람 만들기'" class="text-[11px] font-bold px-3 py-1.5 rounded-full border border-slate-200 text-slate-500 hover:border-green-300 hover:text-green-700 hover:bg-green-50 transition-all">❄️ 겨울 눈 탐색</button>
+                    </div>
                     <textarea id="input-textarea" placeholder="예: 봄이 왔어요 - 꽃과 나비 관찰 활동" class="w-full h-40 bg-slate-50 border-0 rounded-2xl p-5 text-sm outline-none ring-1 ring-slate-100 focus:ring-2 focus:ring-[#1B4332]/20 focus:bg-white transition-all resize-none custom-scroll"></textarea>
                     <button id="generate-btn" class="btn-forest w-full py-4 rounded-2xl font-bold text-sm shadow-lg shadow-green-900/10 flex items-center justify-center gap-2">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
@@ -167,10 +184,18 @@
                     <div id="result-content" class="custom-scroll"></div>
                 </div>
 
-                <div class="px-8 pb-8 flex gap-3">
+                <div id="download-btns" class="px-8 pb-8 flex flex-col sm:flex-row gap-3">
                     <button id="copy-btn" class="btn-forest flex-1 py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-green-900/10">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                        텍스트 복사하기
+                        텍스트 복사
+                    </button>
+                    <button id="pdf-btn" class="flex-1 py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 border-2 border-[#1B4332] text-[#1B4332] hover:bg-[#F0F7F4] transition-all">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        PDF 저장
+                    </button>
+                    <button id="word-btn" class="flex-1 py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 border-2 border-[#2E86AB] text-[#2E86AB] hover:bg-[#EBF5FB] transition-all">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        Word 저장
                     </button>
                 </div>
             </div>
@@ -222,6 +247,16 @@
                 <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">안내사항</p>
                 <p class="text-[11px] text-slate-500 leading-relaxed">본 내용은 AI가 작성한 초안입니다. 최종 검토 및 사용에 따른 모든 법적 책임은 사용자에게 있습니다.</p>
             </div>
+
+            <!-- 히스토리 패널 -->
+            <div class="premium-card p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">최근 기록</p>
+                    <button onclick="clearHistory()" class="text-[9px] font-bold text-red-300 hover:text-red-500 transition-colors">전체 삭제</button>
+                </div>
+                <div id="history-list" class="space-y-2 max-h-64 overflow-y-auto custom-scroll"></div>
+                <p id="history-empty" class="text-[11px] text-slate-300 text-center py-4">아직 기록이 없어요</p>
+            </div>
         </aside>
     </main>
 
@@ -230,7 +265,47 @@
     </footer>
 
     <script>
-        let state = { activeMode: 'planner', ageGroup: '만 4세', selectedTone: 'standard', inputText: '', result: '' };
+        let state = { activeMode: 'planner', ageGroup: '만 4세', selectedTone: 'standard', inputText: '', result: '', parsed: null };
+
+        // 히스토리 관리
+        const HISTORY_KEY = 'kidscanvas_history';
+        const saveHistory = (topic, mode, data) => {
+            const prev = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+            const next = [{ id: Date.now(), topic, mode, data, createdAt: new Date().toISOString() }, ...prev].slice(0, 20);
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
+            renderHistoryList();
+        };
+        const loadHistory = () => JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+        const renderHistoryList = () => {
+            const list = loadHistory();
+            const container = document.getElementById('history-list');
+            const empty = document.getElementById('history-empty');
+            if (!container) return;
+            if (list.length === 0) { container.innerHTML = ''; if (empty) empty.classList.remove('hidden'); return; }
+            if (empty) empty.classList.add('hidden');
+            container.innerHTML = list.map(h => `
+                <div class="border border-slate-100 rounded-2xl p-4 cursor-pointer hover:border-green-200 hover:bg-green-50 transition-all group"
+                    onclick="loadFromHistory(${h.id})">
+                    <p class="font-bold text-xs text-[#1B4332] truncate">${h.topic || '제목 없음'}</p>
+                    <p class="text-[10px] text-slate-400 mt-1">${h.mode === 'planner' ? '📋 수업 계획안' : '👁 관찰 기록'} · ${new Date(h.createdAt).toLocaleDateString('ko-KR')}</p>
+                </div>`).join('');
+        };
+        window.loadFromHistory = (id) => {
+            const list = loadHistory();
+            const item = list.find(h => h.id === id);
+            if (!item) return;
+            state.parsed = item.data;
+            state.result = JSON.stringify(item.data);
+            state.activeMode = item.mode;
+            updateTabUI();
+            el.resultContent.innerHTML = item.mode === 'planner' ? renderPlannerTable(item.data) : renderObsTable(item.data);
+            el.resultSection.classList.add('visible');
+            el.resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        window.clearHistory = () => {
+            localStorage.removeItem(HISTORY_KEY);
+            renderHistoryList();
+        };
 
         const el = {
             plannerTab: document.getElementById('planner-tab'),
@@ -242,6 +317,8 @@
             resultContent: document.getElementById('result-content'),
             resultOverlay: document.getElementById('result-overlay'),
             copyBtn: document.getElementById('copy-btn'),
+            pdfBtn: document.getElementById('pdf-btn'),
+            wordBtn: document.getElementById('word-btn'),
             resetBtn: document.getElementById('reset-btn'),
             toneRadios: document.getElementsByName('tone'),
             notification: document.getElementById('notification'),
@@ -405,98 +482,37 @@
             if (isUpdate) { el.resultOverlay.classList.add('active'); }
             else { setLoading(true); }
 
-            const isPlanner = state.activeMode === 'planner';
-            const tone = state.selectedTone === 'standard' ? '공식 문서형 격식체' : state.selectedTone === 'soft' ? '따뜻한 대화형' : '전문 관찰 기록형';
-
-            const systemPrompt = isPlanner
-                ? `당신은 대한민국 최고의 15년 차 베테랑 유치원 주임 교사입니다. '2019 개정 누리과정'의 핵심인 '유아 중심·놀이 중심' 철학을 완벽히 이해하고 있으며, 현장의 선생님들이 바로 출력해 결재를 올릴 수 있는 수준의 수업 계획안을 작성합니다.
-
-반드시 아래 JSON 형식으로만 응답하세요. 다른 텍스트나 마크다운 코드블록은 절대 포함하지 마세요.
-톤: ${tone}, 대상: ${state.ageGroup}
-
-[핵심 작성 가이드라인 - 반드시 준수]
-1. 페르소나: 따뜻하면서도 전문적인 주임 선생님의 말투를 유지할 것.
-2. 교육 철학: 유아가 스스로 발견하고 의미를 구성하는 구성주의 관점을 반영할 것.
-3. 전개(40분)의 구조화: 전개를 절대 통글로 쓰지 말고, [탐색 → 표현 → 확장]의 흐름을 가진 3~4개의 세부 놀이로 분절화할 것.
-4. 재료의 구체성: '여름 소품' 같은 모호한 단어는 금지. '선베드, 밀짚 파라솔, 초대형 튜브, 찹쌀가루, 식용 꽃(팬지/제비꽃)'처럼 구체적으로 나열할 것.
-5. 실질적 유의점: '안전에 유의한다'는 표현은 절대 금지. '바닥의 얼음 녹은 물을 즉시 걸레로 닦아 미끄러짐을 방지한다'처럼 구체적인 행동 지침을 적을 것.
-6. 열린 발문(T-C): "어때?", "좋지?" 같은 닫힌 질문 대신 "어떻게 하면 좋을까?", "어떤 느낌이 드니?"와 같은 구성주의적 열린 질문을 각 단계마다 2개 이상 포함할 것.
-7. 확장 활동(Extension Activities) 필수 포함: 활동이 일회성으로 끝나지 않고 다음 날이나 다른 영역으로 이어질 수 있는 구체적인 아이디어를 [공간 확장 / 매체 확장 / 사후 연계] 카테고리로 나누어 2~3가지 제시할 것. (예: "화전 만들기 후 식용 꽃을 말려 봄꽃 차를 마시는 다도 활동으로 확장", "활동 사진을 인화하여 우리들의 봄 식탁 전시회 개최")
-
-응답 JSON 형식:
-{
-  "topic": "놀이 주제 한 줄",
-  "goals": ["구성주의 관점 목표1", "목표2", "목표3"],
-  "flow": "등원 → 오전 자유놀이/간식 → 아침 다모임 → [활동명] → 점심/바깥놀이 → 하루 갈무리 및 귀가",
-  "intro": "도입 내용 (유아의 사전 경험과 연결하는 구성주의적 도입)\\nT: 열린 발문 1\\nC: 유아 예상 반응\\nT: 심화 열린 발문 2\\nC: 유아 예상 반응",
-  "intro_materials": "도입 준비물 (구체적으로)",
-  "main_activities": [
-    {
-      "step": "탐색",
-      "name": "세부 놀이명",
-      "process": "놀이 방법 상세 설명\\nT: 열린 발문 1\\nC: 유아 예상 반응\\nT: 열린 발문 2\\nC: 유아 예상 반응",
-      "materials": "선베드, 밀짚 파라솔 등 구체적 재료 목록",
-      "caution": "구체적 행동 지침 유의점"
-    },
-    {
-      "step": "표현",
-      "name": "세부 놀이명",
-      "process": "놀이 방법 상세 설명\\nT: 열린 발문 1\\nC: 유아 예상 반응\\nT: 열린 발문 2\\nC: 유아 예상 반응",
-      "materials": "구체적 재료 목록",
-      "caution": "구체적 행동 지침 유의점"
-    },
-    {
-      "step": "확장",
-      "name": "세부 놀이명",
-      "process": "놀이 방법 상세 설명\\nT: 열린 발문 1\\nC: 유아 예상 반응\\nT: 열린 발문 2\\nC: 유아 예상 반응",
-      "materials": "구체적 재료 목록",
-      "caution": "구체적 행동 지침 유의점"
-    }
-  ],
-  "closing": "마무리 내용 (유아 스스로 배움을 정리하도록 유도)\\nT: 회상 열린 발문\\nC: 유아 예상 반응\\nT: 연결 열린 발문\\nC: 유아 예상 반응",
-  "extensions": [
-    {"category": "공간 확장", "idea": "구체적인 확장 활동 아이디어"},
-    {"category": "매체 확장", "idea": "구체적인 확장 활동 아이디어"},
-    {"category": "사후 연계", "idea": "구체적인 확장 활동 아이디어"}
-  ]
-}`
-                : `당신은 대한민국 '2019 개정 누리과정' 전문가입니다. 반드시 아래 JSON 형식으로만 응답하세요. 다른 텍스트는 절대 포함하지 마세요.
-톤: ${tone}, 대상: ${state.ageGroup}
-
-{
-  "situation": "관찰 상황 설명",
-  "areas": [
-    {"name": "신체·운동 발달", "content": "관찰 내용"},
-    {"name": "언어·의사소통", "content": "관찰 내용"},
-    {"name": "사회·정서 발달", "content": "관찰 내용"},
-    {"name": "인지·탐구", "content": "관찰 내용"}
-  ],
-  "teacher_note": "교사 해석 및 지원 방향"
-}`;
-
-            const userPrompt = `대상: ${state.ageGroup}, 내용: "${state.inputText}"`;
-
             try {
+                // 시스템 프롬프트는 서버(api/generate.js)에서만 처리 - 브라우저에 노출 없음
                 const response = await fetch('/api/generate', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ systemPrompt, userPrompt })
+                    body: JSON.stringify({
+                        userPrompt: `대상: ${state.ageGroup}, 내용: "${state.inputText}"`,
+                        mode: state.activeMode,
+                        ageGroup: state.ageGroup,
+                        tone: state.selectedTone,
+                    })
                 });
-                if (!response.ok) throw new Error("API_ERROR");
+                if (!response.ok) {
+                    const err = await response.json();
+                    throw new Error(err.error || 'API_ERROR');
+                }
                 const data = await response.json();
                 const raw = data.result;
-
-                // JSON 파싱
                 const clean = raw.replace(/```json|```/g, '').trim();
                 const parsed = JSON.parse(clean);
                 state.result = raw;
                 state.parsed = parsed;
 
-                el.resultContent.innerHTML = isPlanner ? renderPlannerTable(parsed) : renderObsTable(parsed);
+                // 히스토리 저장
+                saveHistory(parsed.topic || state.inputText, state.activeMode, parsed);
+
+                el.resultContent.innerHTML = state.activeMode === 'planner' ? renderPlannerTable(parsed) : renderObsTable(parsed);
                 el.resultSection.classList.add('visible');
                 if (!isUpdate) el.resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
             } catch (e) {
-                showToast("생성 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+                showToast(e.message || "생성 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
             } finally {
                 setLoading(false);
                 el.resultOverlay.classList.remove('active');
@@ -509,40 +525,58 @@
         el.textarea.oninput = (e) => { state.inputText = e.target.value; };
         el.generateBtn.onclick = () => generateDraft();
         el.resetBtn.onclick = () => { state.inputText = ''; state.result = ''; el.textarea.value = ''; el.resultContent.innerHTML = ''; el.resultSection.classList.remove('visible'); };
-        el.copyBtn.onclick = async () => {
-        if (!el.resultContent.innerHTML) return;
+        el.copyBtn.onclick = () => {
+            if (!state.result) return;
+            const text = el.resultContent.innerText;
+            navigator.clipboard.writeText(text).then(() => showToast("복사되었습니다!")).catch(() => {
+                const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t);
+                showToast("복사되었습니다!");
+            });
+        };
 
-    try {
-        // 1. 복사할 HTML 내용 가져오기
-        const htmlContent = el.resultContent.innerHTML;
-        // 2. 일반 텍스트 버전도 준비 (메모장 등 대응)
-        const plainText = el.resultContent.innerText;
+        // PDF 저장 (브라우저 인쇄 활용)
+        document.getElementById('pdf-btn').onclick = () => {
+            if (!state.result) return;
+            window.print();
+        };
 
-        // 3. HTML과 텍스트를 동시에 클립보드에 쓰기 (한글/워드 대응)
-        const blobHtml = new Blob([htmlContent], { type: 'text/html' });
-        const blobText = new Blob([plainText], { type: 'text/plain' });
-
-        const data = [new ClipboardItem({
-            'text/html': blobHtml,
-            'text/plain': blobText
-        })];
-
-        await navigator.clipboard.write(data);
-        showToast("표 형식이 복사되었습니다! 한글(HWP)에 붙여넣어 보세요.");
-    } catch (err) {
-        // 구형 브라우저 대응을 위한 기존 방식 유지 (fallback)
-        console.error('HTML 복사 실패:', err);
-        const text = el.resultContent.innerText;
-        navigator.clipboard.writeText(text).then(() => showToast("텍스트로 복사되었습니다."));
-    }
-};
-           
+        // Word 저장 (HTML → .doc 변환)
+        document.getElementById('word-btn').onclick = () => {
+            if (!state.result) return;
+            const topic = state.parsed?.topic || '수업계획안';
+            const tableHTML = el.resultContent.innerHTML;
+            const wordContent = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+                <head>
+                    <meta charset="utf-8">
+                    <title>${topic}</title>
+                    <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>90</w:Zoom></w:WordDocument></xml><![endif]-->
+                    <style>
+                        body { font-family: '맑은 고딕', sans-serif; font-size: 10pt; }
+                        table { border-collapse: collapse; width: 100%; }
+                        td, th { border: 1px solid #000; padding: 6px 8px; vertical-align: top; }
+                        .header-cell { background: #1B4332; color: white; font-weight: bold; text-align: center; }
+                        .title-row td { background: #1B4332; color: white; font-weight: bold; text-align: center; font-size: 13pt; }
+                    </style>
+                </head>
+                <body>${tableHTML}</body>
+                </html>`;
+            const blob = new Blob([wordContent], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${topic}_수업계획안.doc`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("Word 파일이 저장되었습니다!");
+        };
         el.toneRadios.forEach(radio => {
             radio.onchange = (e) => { state.selectedTone = e.target.value; updateToneUI(); if (state.result) generateDraft(true); };
         });
 
         updateTabUI();
         updateToneUI();
+        renderHistoryList();
     </script>
 </body>
 </html>
